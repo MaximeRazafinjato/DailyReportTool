@@ -1,0 +1,21 @@
+{
+  "PrevisionsJournee": [
+    "🔸[PROJECT-123] Implement user authentication",
+    "    • Design login form",
+    "    • Add JWT token generation",
+    "🔸[PROJECT-456] Fix database connection issue",
+    "    • Review connection pool settings",
+    "🔸Code review for PR #789"
+  ],
+  "DansLesCartons": [
+    "🔸[PROJECT-234] Refactor legacy payment module",
+    "🔸[PROJECT-567] Add API documentation",
+    "🔸[PROJECT-890] Performance optimization",
+    "🔸Technical debt: Update dependencies"
+  ],
+  "TMA": [
+    "🔸Monitor production errors",
+    "🔸Customer support tickets review",
+    "🔸Deploy hotfix if needed"
+  ]
+}
