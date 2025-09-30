@@ -1,69 +1,69 @@
 # 📊 Daily Report Tool
 
-Automated daily report generator from Tempo worklogs and JIRA issues.
+Générateur automatique de rapports Daily quotidiens depuis Tempo et JIRA.
 
-## 🎯 Features
+## 🎯 Fonctionnalités
 
-- ✅ Automatic Tempo worklogs retrieval (previous working day)
-- ✅ Automatic JIRA assigned issues retrieval
-- ✅ Formatted daily report generation
-- ✅ Automatic clipboard copy
-- ✅ Interactive menu to edit backlog and maintenance tasks
-- ✅ Data persistence in JSON file
-- ✅ Smart last working day detection (handles weekends)
+- ✅ Récupération automatique des worklogs Tempo (dernier jour travaillé)
+- ✅ Récupération automatique des issues JIRA assignées
+- ✅ Génération du rapport formaté
+- ✅ Copie automatique dans le presse-papier
+- ✅ Menu interactif pour éditer le backlog et les tâches de maintenance
+- ✅ Persistance des données dans un fichier JSON
+- ✅ Détection intelligente du dernier jour travaillé (gère les week-ends)
 
-## 📋 Prerequisites
+## 📋 Prérequis
 
 - .NET 9.0 SDK
-- JIRA Cloud account
+- Compte JIRA Cloud
 - Tempo Timesheets
 
-## 🔐 API Tokens Configuration
+## 🔐 Configuration des Tokens API
 
-### 1. Get JIRA API Token
+### 1. Obtenir le Token API JIRA
 
-1. Go to: https://id.atlassian.com/manage-profile/security/api-tokens
-2. Click "Create API token"
-3. Name it (e.g., "DailyReportTool")
-4. Copy the token (⚠️ shown only once)
+1. Allez sur : https://id.atlassian.com/manage-profile/security/api-tokens
+2. Cliquez sur "Create API token"
+3. Nommez-le (ex: "DailyReportTool")
+4. Copiez le token (⚠️ affiché une seule fois)
 
-### 2. Get Tempo API Token
+### 2. Obtenir le Token API Tempo
 
-1. In JIRA → Apps → Tempo → Settings
+1. Dans JIRA → Apps → Tempo → Settings
 2. API Integration → New Token
-3. Name it and copy it
+3. Nommez-le et copiez-le
 
-### 3. Get your Account ID
+### 3. Obtenir votre Account ID
 
-1. Go to: https://your-company.atlassian.net/jira/people/
-2. Click on your profile
-3. The URL contains your Account ID: `.../people/{ACCOUNT_ID}`
-   - Example: `https://your-company.atlassian.net/jira/people/5f8a1234567890abcdef1234`
+1. Allez sur : https://votre-entreprise.atlassian.net/jira/people/
+2. Cliquez sur votre profil
+3. L'URL contient votre Account ID : `.../people/{ACCOUNT_ID}`
+   - Exemple : `https://votre-entreprise.atlassian.net/jira/people/5f8a1234567890abcdef1234`
    - Account ID = `5f8a1234567890abcdef1234`
 
 ## ⚙️ Configuration
 
-1. **Copy** `appsettings.example.json` to `appsettings.json`
-2. **Copy** `data/backlog.example.json` to `data/backlog.json`
-3. **Edit** `appsettings.json` with your values:
+1. **Copiez** `appsettings.example.json` vers `appsettings.json`
+2. **Copiez** `data/backlog.example.json` vers `data/backlog.json`
+3. **Éditez** `appsettings.json` avec vos valeurs :
 
 ```json
 {
   "Jira": {
-    "BaseUrl": "https://your-company.atlassian.net",
-    "Email": "your-email@company.com",
-    "ApiToken": "YOUR_JIRA_API_TOKEN"
+    "BaseUrl": "https://votre-entreprise.atlassian.net",
+    "Email": "votre-email@entreprise.com",
+    "ApiToken": "VOTRE_TOKEN_API_JIRA"
   },
   "Tempo": {
-    "ApiToken": "YOUR_TEMPO_API_TOKEN",
-    "AccountId": "YOUR_ATLASSIAN_ACCOUNT_ID"
+    "ApiToken": "VOTRE_TOKEN_API_TEMPO",
+    "AccountId": "VOTRE_ACCOUNT_ID_ATLASSIAN"
   }
 }
 ```
 
-## 🚀 Usage
+## 🚀 Utilisation
 
-### Run the application
+### Lancer l'application
 
 ```bash
 cd DailyReportTool
@@ -72,119 +72,119 @@ dotnet run
 
 ### Workflow
 
-1. **The tool retrieves**:
-   - ✅ Your Tempo worklogs from last working day
-   - ✅ Your assigned JIRA issues
+1. **L'outil récupère** :
+   - ✅ Vos worklogs Tempo du dernier jour travaillé
+   - ✅ Vos issues JIRA assignées
 
-2. **Generates formatted report**:
+2. **Génère le rapport formaté** :
    ```
-   🗓️ Monday 30 September 2025
+   🗓️ Lundi 30 Septembre 2025
 
-   🌟 Summary of yesterday:
-   🔹[PROJECT-123]
-   Worked on authentication module
+   🌟 Résumé de la veille :
+   🔹[PROJET-123]
+   Travail sur le module d'authentification
 
-   📋 Today's plan:
-   1. 🔸[PROJECT-456] Implement user login
-       • Design login form
-       • Add JWT token generation
+   📋 Prévision de la journée :
+   1. 🔸[PROJET-456] Implémenter la connexion utilisateur
+       • Concevoir le formulaire de connexion
+       • Ajouter la génération de token JWT
    ...
    ```
 
-3. **Automatically copies** to clipboard
+3. **Copie automatiquement** dans le presse-papier
 
-4. **Shows interactive menu**:
-   - 📦 Edit "Backlog"
-   - 📞 Edit "Maintenance Tasks"
-   - 📝 Edit "Today's Plan"
-   - 🔄 Regenerate report
-   - ❌ Exit
+4. **Affiche le menu interactif** :
+   - 📦 Éditer "Dans les cartons"
+   - 📞 Éditer "TMA"
+   - 📝 Éditer "Prévision de la journée"
+   - 🔄 Régénérer le rapport
+   - ❌ Quitter
 
-### Edit Backlog / Maintenance Tasks / Today's Plan
+### Éditer Dans les cartons / TMA / Prévision de la journée
 
-- **Add** an item
-- **Delete** an existing item
-- **Edit** an existing item
+- **Ajouter** un élément
+- **Supprimer** un élément existant
+- **Modifier** un élément existant
 
-Changes are **automatically saved** to `data/backlog.json`.
+Les modifications sont **automatiquement sauvegardées** dans `data/backlog.json`.
 
-## 📁 Project Structure
+## 📁 Structure du projet
 
 ```
 DailyReportTool/
 ├── Models/              # DTOs (Worklog, JiraIssue, Backlog, etc.)
 ├── Services/
-│   ├── BacklogService.cs      # Manage backlog.json file
-│   ├── JiraService.cs         # JIRA API
-│   ├── TempoService.cs        # Tempo API
-│   ├── ReportGenerator.cs     # Formatted report generation
-│   └── MenuService.cs         # Interactive menu (Spectre.Console)
+│   ├── BacklogService.cs      # Gestion du fichier backlog.json
+│   ├── JiraService.cs         # API JIRA
+│   ├── TempoService.cs        # API Tempo
+│   ├── ReportGenerator.cs     # Génération du rapport formaté
+│   └── MenuService.cs         # Menu interactif (Spectre.Console)
 ├── data/
-│   ├── backlog.json           # Persistence for backlog + maintenance
-│   └── backlog.example.json   # Template file
+│   ├── backlog.json           # Persistance du backlog + maintenance
+│   └── backlog.example.json   # Fichier template
 ├── appsettings.json           # Configuration (tokens, URLs)
-├── appsettings.example.json   # Configuration template
-└── Program.cs                 # Entry point
+├── appsettings.example.json   # Template de configuration
+└── Program.cs                 # Point d'entrée
 ```
 
-## 🔧 Development
+## 🔧 Développement
 
-### Build
+### Compiler
 
 ```bash
 dotnet build
 ```
 
-### Publish (standalone executable)
+### Publier (exécutable standalone)
 
 ```bash
 dotnet publish -c Release -r win-x64 --self-contained
 ```
 
-The executable will be in: `bin/Release/net9.0/win-x64/publish/`
+L'exécutable sera dans : `bin/Release/net9.0/win-x64/publish/`
 
-## 🐛 Troubleshooting
+## 🐛 Dépannage
 
-### Error "Invalid configuration"
+### Erreur "Configuration invalide"
 
-➡️ Check that `appsettings.json` is properly filled with your tokens.
+➡️ Vérifiez que `appsettings.json` est correctement rempli avec vos tokens.
 
-### Error "401 Unauthorized" (JIRA)
+### Erreur "401 Unauthorized" (JIRA)
 
-➡️ Verify:
-- Your JIRA email
-- Your JIRA API Token
-- Your Account ID
+➡️ Vérifiez :
+- Votre email JIRA
+- Votre Token API JIRA
+- Votre Account ID
 
-### Error "401 Unauthorized" (Tempo)
+### Erreur "401 Unauthorized" (Tempo)
 
-➡️ Check your Tempo API Token.
+➡️ Vérifiez votre Token API Tempo.
 
-### No worklogs retrieved
+### Aucun worklog récupéré
 
-➡️ Verify that you logged time in Tempo on the last working day.
+➡️ Vérifiez que vous avez enregistré du temps dans Tempo lors du dernier jour travaillé.
 
-## 📦 NuGet Packages Used
+## 📦 Packages NuGet utilisés
 
-- `Newtonsoft.Json` (13.0.3) - JSON serialization
-- `RestSharp` (112.1.0) - HTTP REST client
-- `TextCopy` (6.2.1) - Clipboard operations
-- `Spectre.Console` (0.48.0) - Interactive CLI interface
+- `Newtonsoft.Json` (13.0.3) - Sérialisation JSON
+- `RestSharp` (112.1.0) - Client HTTP REST
+- `TextCopy` (6.2.1) - Opérations presse-papier
+- `Spectre.Console` (0.48.0) - Interface CLI interactive
 - `Microsoft.Extensions.Configuration.Json` (9.0.0) - Configuration
-- `Microsoft.Extensions.Configuration.Binder` (9.0.0) - Configuration binding
+- `Microsoft.Extensions.Configuration.Binder` (9.0.0) - Binding de configuration
 
 ## 📝 Notes
 
-- Worklogs are retrieved for **last working day** (automatically handles weekends)
-- JIRA issues are filtered by **assignee = you** and **resolution = Unresolved**
-- Report is **automatically copied** to clipboard
-- Backlog and maintenance tasks are **persisted** in `data/backlog.json`
-- Daily plan is editable and persisted between sessions
+- Les worklogs sont récupérés pour le **dernier jour travaillé** (gère automatiquement les week-ends)
+- Les issues JIRA sont filtrées par **assignee = vous** et **resolution = Unresolved**
+- Le rapport est **automatiquement copié** dans le presse-papier
+- Le backlog et les tâches de maintenance sont **persistés** dans `data/backlog.json`
+- La prévision de la journée est éditable et persistée entre les sessions
 
 ## 🤝 Contribution
 
-Contributions are welcome! Feel free to open an issue or pull request.
+Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une issue ou une pull request.
 
-## 📜 License
+## 📜 Licence
 
 MIT
